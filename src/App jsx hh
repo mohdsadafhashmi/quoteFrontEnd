@@ -1,0 +1,57 @@
+import React from "react";
+// import { RandomComp, FavComp, ChildCompo , ShampooProduct } from "./components";
+
+// const products = [
+//   { name: "Dove Shampoo", price: 5.99 },
+//   { name: "Pantene Shampoo", price: 6.49 },
+//   { name: "Sunsilk Shampoo", price: 4.99 },
+//   { name: "Head & Shoulders Shampoo", price: 7.99 },
+//   { name: "L'Oreal Shampoo", price: 8.49 }
+// ];
+
+export default function App() {
+
+let myArry = ["hello"];
+  function handleSubmit(e) {
+
+       e.preventDefault();
+
+       myArry.push(e.target.elements.item.value);
+
+    alert(myArry);
+  }
+
+
+  return (
+    // <>
+    // <div className="flex justify-end"><div className="rounded bg-white p-4 shadow">Card 0 Item</div></div>
+
+    // <div>
+    //   <h1 className="text-3xl font-bold underline">Interactable Products</h1>
+    //   {products.map(product => (
+    //     <ShampooProduct name={product.name} price={product.price} />
+    //   ))}
+    // </div>
+    // </>
+
+    // <div>
+    //   <h1>Shopping Cart</h1>
+    //   <form action="submit"></form>
+    // </div>
+
+    // <form onSubmit={handleSubmit}>
+    //   <input className="border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" />
+
+    //   <button type="submit">
+    //     Submit
+    //   </button>
+    // </form>
+     <form onSubmit={handleSubmit}>
+      <input name="item" type="text"  />
+
+      <button type="submit">
+        Submit
+      </button>
+    </form>
+  );
+}

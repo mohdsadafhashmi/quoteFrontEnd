@@ -1,0 +1,371 @@
+
+body{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row;
+  justify-content: center; /* Horizontal */
+  align-items: center;    /* Vertical */
+}
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ff8c00;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.striked {
+  text-decoration: line-through;
+}
+
+.taskLists {
+  display: flex;
+}
+
+.popup-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+.popup-card h3 {
+  margin-top: 0;
+}
+
+.popup-card input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.popup-card button {
+  margin-top: 15px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+
+.visibility {
+  display: none;
+}
+
+.recovery {
+  display: flex;
+  align-items: center;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 90px;
+  font-weight: 300;
+  letter-spacing: -2px;
+  color: #171717;
+}
+.glass {
+  display: inline-flex;
+  width: 65px;
+  height: 66px;
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+.glass img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.subtitle {
+  font-size: 25px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -0.005rem;
+}
+
+/* .subtitle h1{
+} */
+
+.striked {
+  position: relative;
+  color: #9ca3af;
+  text-decoration: line-through;
+  text-decoration-color: #a78bfa;
+  text-decoration-thickness: 2px;
+  animation: completedGlow 0.6s ease forwards;
+}
+
+.striked::after {
+  content: "✨";
+  position: absolute;
+  margin-left: 6px;
+  animation: sparkle 1s ease-in-out infinite;
+}
+
+@keyframes completedGlow {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.96);
+  }
+
+  50% {
+    color: #c4b5fd;
+    text-shadow: 0 0 8px #c084fc;
+  }
+
+  100% {
+    opacity: 1;
+    color: #9ca3af;
+    transform: scale(1);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.7) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(20deg);
+  }
+}
+
+.Counter {
+  position: relative;
+  background: #121212;
+  color: white;
+  border-radius: 20px;
+  padding: 30px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.Counter:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(-5deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+button {
+  background-color: red;
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+  cursor: pointer;
+}
+
+/* @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap'); */
+
+/* .counter-container {
+  font-family: 'Space Grotesk', sans-serif;
+  width: 340px;
+  padding: 35px;
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #0f0f1c, #1a1933, #222044);
+  color: #fff;
+  border: 1px solid rgba(167, 139, 250, 0.18);
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(124, 58, 237, 0.08);
+
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.counter-container:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 35px 70px rgba(0, 0, 0, 0.45),
+    0 0 45px rgba(139, 92, 246, 0.2);
+}
+
+/* Ambient glow */
+.counter-container::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  top: -90px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.35), transparent 70%);
+  filter: blur(15px);
+  pointer-events: none;
+}
+
+/* Label */
+.counter-label {
+  font-size: 14px;
+  color: #aaa7d0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Buttons container */
+.counter-buttons {
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+/* Buttons */
+.counter-buttons button {
+  width: 65px;
+  height: 65px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+  transition: all 0.25s ease;
+} */
+
+/* Plus */
+/* .counter-buttons button:first-child {
+  background: linear-gradient(135deg, #8b5cf6, #c084fc);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+} */
+
+/* Minus */
+/* .counter-buttons button:last-child {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+/* Hover */
+.counter-buttons button:hover {
+  transform: translateY(-4px) scale(1.06);
+}
+
+.counter-buttons button:active {
+  transform: scale(0.92);
+} */
+
+/* Browser title panel */
+.title-container {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: #a5a0c7;
+}
+
+/* /* Browser title text */
+.title-container p {
+  margin: 0;
+}
+
+/* Actual dynamic title */
+#Title {
+  color: #c4b5fd;
+  font-weight: 600;
+  animation: titleAppear 0.3s ease;
+}
+
+/* Animated entrance */
+@keyframes titleAppear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+body{
+   background-image: url("paper.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+} */
+
+
+/* for our random Cus generator! */
+
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: white;
+  color: black;
+}
+
+/* ===== QUOTE SECTION ===== */
+/* #root {
+  min-height: 100vh;
+} */
+
+/* Your component's main div */
+/* #root > div {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  background-image: url("https://images.unsplash.com/photo-1448375240586-882707db888b");
+  background-size: cover;
+  background-position: center;
+} */
+
+/* ===== QUOTE TEXT ===== */
+/* #root > div p {
+  width: 80%;
+  max-width: 780px;
+  min-height: 320px;
+  background-color: white;
+  border-radius: 15px;
+  padding: 80px 70px;
+  font-size: 18px;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+} */
+
+/* ===== BUTTON ===== */
+/* #root > div button {
+  background-color: #20d957;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#root > div button:hover {
+  background-color: #16bd48;
+  transform: translateY(-2px);
+}
+
+#root > div button:active {
+  transform: scale(0.97);
+} */
