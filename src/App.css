@@ -1,3 +1,296 @@
+
+/* GENERAL */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #f8f8f8;
+  overflow-x: hidden;
+}
+
+/* BUTTONS */
+button {
+  max-width: 100%;
+  padding: 0.7rem 1.2rem;
+  margin: 0.3rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button img:hover {
+  transform: translateY(-2px);
+}
+
+button img:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+/* TITLE */
+.adhd {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 1rem auto;
+  animation: titleAppear 1.5s ease;
+}
+
+@keyframes titleAppear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* STATUS */
+.active {
+  color: rgb(0, 180, 0);
+}
+
+.inactive {
+  color: #ff0000;
+}
+
+.inactive::after {
+  content: "❌";
+}
+
+.active::before {
+  content: "✅";
+}
+
+/* VALIDATION */
+#valid {
+  font-weight: 900;
+  font-size: 1rem;
+  color: #ff0000;
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  max-width: 450px;
+  padding: 0.85rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: 1px solid #cecece96;
+  font-size: 1rem;
+}
+
+input:focus {
+  animation: outlineAppear 2s ease infinite;
+}
+
+@keyframes outlineAppear {
+  from {
+    outline: 0.1rem solid #cecece96;
+    outline-offset: 0;
+  }
+  to {
+    outline: 0.3rem solid #ff8c00;
+    outline-offset: 3px;
+  }
+}
+
+/* COMPLETED TASK */
+.striked {
+  position: relative;
+  color: #858587;
+  text-decoration: line-through;
+  text-decoration-color: #000000;
+  text-decoration-thickness: 2px;
+  animation: completedGlow 0.6s ease forwards;
+}
+
+.striked::after {
+  position: absolute;
+  margin-left: 6px;
+  animation: sparkle 1s ease-in-out infinite;
+}
+
+@keyframes completedGlow {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.96);
+  }
+  50% {
+    color: #ffffff;
+    text-shadow: 0 0 8px #000000;
+  }
+  60% {
+    opacity: 1;
+    color: #ffffff;
+    transform: scale(1);
+  }
+}
+
+@keyframes sparkle {
+  0%, 60% {
+    opacity: 0.3;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(20deg);
+  }
+}
+
+/* SUBTITLE */
+.subtitle {
+  display: inline-flex;
+  gap: 0.2rem;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  font-size: clamp(1.1rem, 5vw, 25px);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* GET BUTTON */
+#getButton {
+  outline: 0.1rem solid #cecece96;
+}
+
+#getButton:active {
+  animation: getButton 0.1s ease forwards;
+}
+
+@keyframes getButton {
+  0%, 60% {
+    opacity: 0.3;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(20deg);
+  }
+}
+
+/* POPUP */
+.popup-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 32px);
+  max-width: 380px;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+.popup-card h3 {
+  margin-top: 0;
+}
+
+.popup-card input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.popup-card button {
+  margin-top: 15px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+
+/* VISIBILITY */
+.visibility {
+  display: none;
+}
+
+/* LOADING SCREEN */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+/* MOBILE VIDEO */
+.mobile-video {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* DESKTOP VIDEO */
+.desktop-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+
+  button {
+    width: auto;
+    max-width: 100%;
+    min-height: 44px;
+    font-size: 0.95rem;
+  }
+
+  input {
+    width: 100%;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .adhd {
+    width: 65%;
+    max-width: 200px;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+  }
+
+  .popup-card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .mobile-video {
+    display: block;
+  }
+
+  .desktop-video {
+    display: none;
+  }
+}
+
+
+/* old shit more old below  */
 /* button {
   max-width: 40%;
   padding: 0.5rem 1rem;
@@ -195,13 +488,35 @@ input:focus {
     opacity: 1;
     transform: scale(1.3) rotate(20deg);
   }
+}
+
+
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.loading-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 } */
 
 
 /* Old Css Above Version 2.0 */
 
 
-@import url('https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Nunito:wght@600;800;900&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Nunito:wght@600;800;900&display=swap');
 
 * {
   box-sizing: border-box;
@@ -216,7 +531,7 @@ body {
 }
 
 /* Main container */
-#root > div:has(#quote) {
+/* #root > div:has(#quote) {
   min-height: 100vh;
   width: 100%;
   display: flex;
@@ -230,7 +545,7 @@ body {
 }
 
 /* Heading */
-h2 {
+/* h2 {
   font-family: 'Bowlby One SC', cursive;
   font-size: clamp(25px, 5vw, 42px);
   color: #f04b32;
@@ -238,20 +553,20 @@ h2 {
   margin-bottom: 25px;
   letter-spacing: 2px;
   text-shadow: 4px 4px 0 #3d0807;
-}
+} */
 
 /* Waiting message */
-p:not(#quote) {
+/* p:not(#quote) {
   color: #ff8063;
   font-family: 'Nunito', sans-serif;
   font-size: 15px;
   font-weight: 900;
   letter-spacing: 1px;
   margin: 12px 0;
-}
+} */
 
 /* THE MAIN QUOTE */
-#quote {
+/* #quote {
   max-width: 850px;
   width: 100%;
   margin: 25px auto;
@@ -275,10 +590,10 @@ p:not(#quote) {
 
   transform: rotate(-1deg);
   animation: quoteAppear 0.7s ease;
-}
+} */
 
 /* Quote entrance */
-@keyframes quoteAppear {
+/* @keyframes quoteAppear {
   from {
     opacity: 0;
     transform: translateY(25px) rotate(-3deg) scale(0.94);
@@ -288,10 +603,10 @@ p:not(#quote) {
     opacity: 1;
     transform: translateY(0) rotate(-1deg) scale(1);
   }
-}
+}  */
 
 /* Button */
-#getButton {
+/* #getButton {
   margin-top: 25px;
   padding: 17px 40px;
 
@@ -324,7 +639,7 @@ p:not(#quote) {
 }
 
 /* Mobile */
-@media (max-width: 600px) {
+/* @media (max-width: 600px) {
   #quote {
     font-size: clamp(38px, 11vw, 65px);
     padding: 15px 5px;
@@ -338,4 +653,4 @@ p:not(#quote) {
     font-size: 16px;
     padding: 14px 28px;
   }
-}
+} */
