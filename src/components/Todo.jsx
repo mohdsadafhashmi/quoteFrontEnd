@@ -19,7 +19,7 @@ function Todo() {
   useEffect(() => {
   setTimeout(() => {
     setLoading(false);
-  }, 6000);
+  }, 8000);
 }, []);
 
   return (  <>
